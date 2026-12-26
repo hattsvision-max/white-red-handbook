@@ -12,7 +12,13 @@
 <meta name="description" content="Online handbook for WHITE / RED course participants. Access code needed.">
 <link rel="icon" href="img/favicon.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/Jost-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/front.webp" as="image">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<link rel="modulepreload" href="js/app.js">
+<link rel="modulepreload" href="js/book.js">
+<link rel="modulepreload" href="js/zoom.js">
+<link rel="modulepreload" href="js/vault.js">
+<link rel="modulepreload" href="vendor/three.module.min.js">
 <style>
 @font-face{font-family:Jost;font-weight:300;src:url(fonts/Jost-Light.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Jost;font-weight:400;src:url(fonts/Jost-Regular.woff2) format("woff2");font-display:swap}
@@ -102,7 +108,7 @@ body.ready.closed #gate .open{display:flex;flex-direction:column;align-items:cen
 </footer>
 <div id="tip"><canvas width="300" height="169"></canvas><span></span></div>
 <div id="hint">Double-tap any picture to enlarge it<small>แตะสองครั้งที่รูปเพื่อขยายดู</small></div>
-<section id="gate">
+<section id="gate" class="busy">
   <p class="wait">Opening the handbook…</p>
   <p class="lead">For WHITE <i style="margin:0 .1em">/</i> RED participants</p>
   <form id="form" autocomplete="off"><input id="code" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="11" placeholder="Access code" aria-label="Access code"><button class="go">Open</button></form>
