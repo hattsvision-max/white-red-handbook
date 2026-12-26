@@ -6,7 +6,7 @@ export class Vault {
     this.k ||= await (await fetch('d/k.json', { cache: 'no-cache' })).json(); const k = this.k, salt = b64(k.s);
     const base = await crypto.subtle.importKey('raw', enc.encode(norm(code)), 'PBKDF2', false, ['deriveKey']);
     const kek = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: k.i }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-    for (const [iv, ct] of k.k) { try { const raw = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(iv), additionalData: enc.encode('key') }, kek, b64(ct)); this.key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']); return true; } catch { } }
+    for (const [iv, ct, who] of k.k) { try { const raw = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(iv), additionalData: enc.encode('key') }, kek, b64(ct)); this.key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']); this.name = ''; if (who) { const w = b64(who); this.name = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: w.subarray(0, 12), additionalData: enc.encode('name') }, kek, w.subarray(12))).trim(); } return true; } catch { } }
     return false;
   }
   async get(name, tries = 3) {

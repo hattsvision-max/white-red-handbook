@@ -1,5 +1,6 @@
 // The picture that lifts off the page: pan, pinch, wheel, double-tap. Drawn on a canvas, so there is no image file to drag or save.
-const MARK = 'WHITE / RED   ·   PARTICIPANT COPY   ·   © DR. HATTAPOL KUMCHAI';
+import { stamp } from './mark.js';
+const OWN = '© DR. HATTAPOL KUMCHAI', foot = (n, tiny) => (tiny ? [n || 'WHITE / RED', OWN] : ['WHITE / RED', n ? 'COPY OF ' + n : 'PARTICIPANT COPY', OWN]).join(tiny ? '  ·  ' : '   ·   ').toUpperCase();
 export class Zoom {
   constructor(root, { onClose }) {
     this.root = root; this.cv = root.querySelector('canvas'); this.x = this.cv.getContext('2d'); this.onClose = onClose; this.layers = []; this.pt = new Map(); this.open_ = false; this._bind();
@@ -33,7 +34,8 @@ export class Zoom {
     x.save(); x.beginPath(); x.rect(dx, dy, dw, dh); x.clip();
     for (const { img, a } of this.layers) x.drawImage(img, X(a.x), Y(a.y), a.w * s, a.h * s);
     x.restore();
-    if (this.open_) { const tiny = this.vw < 600; x.font = `300 ${tiny ? 8 : 10}px Jost, sans-serif`; x.textAlign = 'center'; if ('letterSpacing' in x) x.letterSpacing = tiny ? '.6px' : '1.6px'; const y = this.vh - 14; x.fillStyle = '#0e0d0c'; x.fillRect(0, this.vh - 36, this.vw, 36); x.fillStyle = 'rgba(255,255,255,.66)'; x.fillText(MARK, this.vw / 2, y); if ('letterSpacing' in x) x.letterSpacing = '0px'; }
+    if (this.open_) { const l = Math.max(0, dx), t = Math.max(56, dy); stamp(x, this.name, { x: l, y: t, w: Math.min(this.vw, dx + dw) - l, h: Math.min(this.vh - 36, dy + dh) - t }, this.vw < 700 ? 13 : 17, true); }
+    if (this.open_) { const tiny = this.vw < 600; x.font = `300 ${tiny ? 8 : 10}px Jost, sans-serif`; x.textAlign = 'center'; if ('letterSpacing' in x) x.letterSpacing = tiny ? '.6px' : '1.6px'; const y = this.vh - 14; x.fillStyle = '#0e0d0c'; x.fillRect(0, this.vh - 36, this.vw, 36); x.fillStyle = 'rgba(255,255,255,.66)'; x.fillText(foot(this.name, tiny), this.vw / 2, y); if ('letterSpacing' in x) x.letterSpacing = '0px'; }
   }
   inside(px, py) { const p = this._at(px, py), r = this.r; return p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h; }
   _bind() {

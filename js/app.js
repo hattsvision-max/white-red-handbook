@@ -1,6 +1,7 @@
 import { Book } from './book.js';
 import { Zoom } from './zoom.js';
 import { Vault, Shelf, norm } from './vault.js';
+import { stamp } from './mark.js';
 const $ = s => document.querySelector(s), el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
 const store = { get(k) { try { return localStorage.getItem('wrh.' + k); } catch { return null; } }, set(k, v) { try { localStorage.setItem('wrh.' + k, v); } catch { } } };
 const V = new Vault(), INK = '#151311', RED = '#e1222c';
@@ -29,7 +30,7 @@ function drawFace(f, w, h, side, update) {
   const fs = Math.max(w * .0168, 10.5 * (w / Math.max(1, book.W))), ny = b.y - w * .026; c.font = `400 ${fs}px Jost`; const nw = c.measureText(String(f)).width, x0 = left ? b.x : b.x + b.w - nw - fs * .95; c.fillStyle = RED; c.textAlign = 'left'; c.fillText('/', x0, ny); c.fillStyle = INK; c.fillText(String(f), x0 + fs * .95, ny);
   c.font = `300 ${Math.max(w * .0092, 6.5 * (w / Math.max(1, book.W)))}px Jost`; c.fillStyle = '#8d8983'; const fy = b.y + b.h + w * .044;
   if (left) track(c, 'WHITE / RED', b.x, fy, .28, 'l'); else track(c, (sec ? sec.t : '').toUpperCase(), b.x + b.w, fy, .24, 'r');
-  const paint = i => { c.drawImage(i, b.x, b.y, b.w, b.h); if (lite) { c.strokeStyle = '#cfcbc5'; c.lineWidth = Math.max(1, w * .0007); c.strokeRect(b.x, b.y, b.w, b.h); } update(); };
+  const paint = i => { c.drawImage(i, b.x, b.y, b.w, b.h); stamp(c, V.name, b, b.w * .02); if (lite) { c.strokeStyle = '#cfcbc5'; c.lineWidth = Math.max(1, w * .0007); c.strokeRect(b.x, b.y, b.w, b.h); } update(); };
   let best = 0; pages.get(f).then(i => { if (best < 1) { best = 1; paint(i); } }).catch(() => { });
   if (b.w > 1780) setTimeout(() => { if (book.slidesAt(book.target).includes(f)) sharp.get(f).then(i => { best = 2; paint(i); }).catch(() => { }); }, 350);
   return cv;
@@ -38,7 +39,7 @@ function drawFace(f, w, h, side, update) {
 /* ------------------------------------------------ layout */
 function layout() {
   const w = innerWidth, h = innerHeight, small = w < 700 || h < 520, auto = w > h && w >= 900 ? 'spread' : 'single', m = mode === 'auto' ? auto : mode; document.body.classList.toggle('small', small); document.body.classList.toggle('mid', !small && w < 1300); const sd = w < 1300 ? 46 : 66;
-  document.body.dataset.mode = m; book.resize(w, h, Math.min(2.5, devicePixelRatio || 1), small ? { t: 50, b: 74, l: 12, r: 12 } : { t: 62, b: 86, l: sd, r: sd }, m); zoom.resize(); stage && stage.resize(); marks(); tell();
+  document.body.dataset.mode = m; book.resize(w, h, Math.min(2.5, devicePixelRatio || 1), small ? { t: 50, b: 74, l: 12, r: 12 } : { t: 62, b: 86, l: sd, r: sd }, m); zoom.resize(); stage && stage.resize(); $('#s3').classList.contains('on') && mark3d(); marks(); tell();
   const r = book.rect('R'), room = h - r.y - r.h; document.documentElement.style.setProperty('--below', (room > 150 ? r.y + r.h + Math.min(46, room * .2) : r.y + r.h + 16) + 'px'); document.body.classList.toggle('tight', room <= 150);
 }
 /* 3D marks on the page */
@@ -73,10 +74,11 @@ function showPic(f, side, a, o = {}) {
 }
 async function open3d(f, m, side) {
   if (!ready) return; $('#hint').classList.remove('on'); store.set('hint', 1); document.body.classList.add('in3d'); $('#s3').classList.add('on'); $('#s3name').textContent = m[5]; $('#s3note').textContent = m[0].startsWith('ingots') ? '3D illustration made from the picture. Shape only, not to scale. Colours are not real shades.' : '3D illustration made from the picture. Shape only, not to scale.'; $('#s3no').innerHTML = `<i>/</i>${f}`; $('#s3').classList.add('wait');
-  try { const { Stage } = await import('./models.js'); stage ||= new Stage($('#s3 .gl')); const assets = m[0] === 'butterfly' ? { wing: await V.img('e/wing').then(flipY) } : null; if (!$('#s3').classList.contains('on')) return; stage.show(m[0], assets); $('#s3').classList.remove('wait'); } catch (e) { console.error(e); close3d(); showPic(f, side, [m[1], m[2], m[3], m[4], 0]); return; }
+  try { const { Stage } = await import('./models.js'); stage ||= new Stage($('#s3 .gl')); const assets = m[0] === 'butterfly' ? { wing: await V.img('e/wing').then(flipY) } : null; if (!$('#s3').classList.contains('on')) return; stage.show(m[0], assets); mark3d(); $('#s3').classList.remove('wait'); } catch (e) { console.error(e); close3d(); showPic(f, side, [m[1], m[2], m[3], m[4], 0]); return; }
   $('#toPic').onclick = () => { close3d(); showPic(f, side, [m[1], m[2], m[3], m[4], 0]); };
 }
 const flipY = b => { const c = document.createElement('canvas'); c.width = b.width; c.height = b.height; const x = c.getContext('2d'); x.drawImage(b, 0, 0); return c; };
+function mark3d() { const k = $('#s3 .who'), d = Math.min(3, devicePixelRatio || 1); k.width = innerWidth * d; k.height = innerHeight * d; const c = k.getContext('2d'); c.scale(d, d); stamp(c, V.name, { x: 0, y: 0, w: innerWidth, h: innerHeight }, innerWidth < 700 ? 13 : 17, true); }
 function close3d() { stage && stage.hide(); $('#s3').classList.remove('on', 'wait'); document.body.classList.remove('in3d'); marks(); }
 
 /* ------------------------------------------------ hands on the book */
@@ -141,7 +143,7 @@ let nt; function note(t) { const n = $('#note'); n.textContent = t; n.classList.
 async function enter(c, quiet) {
   const g = $('#gate'); g.classList.add('busy'); $('#err').textContent = ''; let ok = false; try { ok = await V.unlock(c); if (ok) man = JSON.parse(new TextDecoder().decode(await V.get('m'))); } catch (e) { console.error(e); g.classList.remove('busy'); $('#err').textContent = 'No connection. Please try again.'; g.classList.add('ask'); return; }
   g.classList.remove('busy'); if (!ok) { g.classList.add('ask'); if (!quiet) { $('#err').textContent = 'That code does not match.'; $('#code').select(); } store.set('code', ''); return; }
-  const p = +store.get('pos'); code = norm(c); store.set('code', code); if (location.hash) history.replaceState(null, '', location.pathname + location.search); ready = true; document.body.classList.add('ready'); g.classList.add('off'); $('#mycode').textContent = code.replace(/(.{5})(?=.)/g, '$1-'); slider(); tell(); book.preload();
+  const p = +store.get('pos'); code = norm(c); zoom.name = V.name || ''; store.set('code', code); if (location.hash) history.replaceState(null, '', location.pathname + location.search); ready = true; document.body.classList.add('ready'); g.classList.add('off'); $('#mycode').textContent = code.replace(/(.{5})(?=.)/g, '$1-'); slider(); tell(); book.preload();
   if (p > 2) { const r = $('#resume'); r.hidden = false; r.innerHTML = `Continue at <i>/</i>${p}`; r.onclick = () => { r.hidden = true; goSlide(p); }; }
 }
 function init() {
