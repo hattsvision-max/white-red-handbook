@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WHITE / RED Online Handbook</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#eae7e2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Online handbook for WHITE / RED course participants. Access code needed.">
+<link rel="icon" href="img/favicon.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/Jost-Light.woff2" as="font" type="font/woff2" crossorigin>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<style>
+@font-face{font-family:Jost;font-weight:300;src:url(fonts/Jost-Light.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Jost;font-weight:400;src:url(fonts/Jost-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Bodoni;src:url(fonts/BodoniModa-Display.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Bodoni;font-style:italic;src:url(fonts/BodoniModa-Italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:ThaiL;font-weight:300;src:url(fonts/NotoSansThai-Light.woff2) format("woff2");unicode-range:U+0E00-0E7F,U+200B-200D,U+25CC;font-display:swap}
+
+:root{color-scheme:only light;--ink:#151311;--soft:#6f6a63;--line:#c9c4bc;--red:#e1222c;--paper:#f6f4f0;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;width:100%}
+body{font:300 15px/1.45 Jost,ThaiL,"Helvetica Neue",sans-serif;color:var(--ink);background:#e9e6e0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0}button{cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:1px solid var(--red);outline-offset:4px}input:focus{outline:0;border-bottom-color:var(--red)!important}input[type=search]{-webkit-appearance:none;appearance:none}input::-webkit-search-cancel-button{display:none}
+i{font-style:normal;color:var(--red);margin-right:.32em}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;display:block}
+#bg{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 38%,#f5f3ef 0,#e9e6e0 55%,#d8d3cb 100%);}
+#book{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:0}
+#marks{position:absolute;inset:0;pointer-events:none}
+.mark{position:absolute;transform:translate(-100%,0);display:flex;align-items:center;gap:5px;padding:8px 6px 8px 12px;color:var(--red);pointer-events:auto;animation:in .5s var(--ease)}
+.mark svg{width:19px;height:19px;stroke-width:1.2}.mark span{font-size:12px;letter-spacing:.1em}.mark.dark{color:#fff;filter:drop-shadow(0 0 3px rgba(0,0,0,.75))}
+@keyframes in{from{opacity:0}to{opacity:1}}
+header,footer{position:absolute;left:0;right:0;display:flex;align-items:center;pointer-events:none;transition:opacity .4s}header>*,footer>*{pointer-events:auto}
+header{top:0;height:62px;padding:env(safe-area-inset-top) 22px 0;justify-content:space-between}
+.word{letter-spacing:.34em;font-size:12.5px;white-space:nowrap}.word i{margin:0 .34em 0 0}.word small{font-size:10.5px;letter-spacing:.24em;color:var(--soft);margin-left:1.4em}
+.tools{display:flex;gap:4px}.tools button{width:44px;height:44px;display:grid;place-items:center;transition:color .2s}.tools button:hover{color:var(--red)}
+footer{bottom:0;height:86px;padding:0 66px calc(env(safe-area-inset-bottom)*.4);flex-direction:column;justify-content:center;gap:8px}
+#bar{position:relative;width:min(760px,100%);height:26px;cursor:pointer;touch-action:none}
+#bar:before,#fill{content:"";position:absolute;left:0;top:13px;height:1px}#bar:before{right:0;background:var(--line)}#fill{background:var(--ink);width:0}
+#bar s{position:absolute;top:10px;width:1px;height:7px;background:#aca69d}#knob{position:absolute;top:4px;width:2px;height:19px;margin-left:-1px;background:var(--red);transform:skewX(-20deg);pointer-events:none}#knob:after{content:"";position:absolute;inset:-12px -16px}
+.where{display:flex;align-items:baseline;gap:14px;font-size:14px}#num{letter-spacing:.05em;font-weight:400;padding:4px 0}#ch{color:var(--soft);font-size:13px}
+.arrow{position:absolute;top:50%;width:56px;height:120px;margin-top:-72px;display:grid;place-items:center;transition:opacity .3s,color .2s}.mid .arrow{width:46px}.mid #prev{left:0}.mid #next{right:0}.arrow svg{width:30px;height:30px;stroke-width:.9}.arrow:hover{color:var(--red)}.arrow:disabled{opacity:0;pointer-events:none}#prev{left:4px}#next{right:4px}
+.small header{height:50px;padding:env(safe-area-inset-top) 10px 0 14px}.small .word small{display:none}.small footer{height:74px;padding:0 18px;gap:3px}.small .arrow{display:none}.small #info,.small.closed .where{display:none}
+body:not(.ready) footer,body:not(.ready) .tools,body:not(.ready) .arrow,.closed .arrow,.closed footer{opacity:0;pointer-events:none}body:not(.ready) footer *,body:not(.ready) .tools *,.closed footer *{pointer-events:none}
+.zooming header,.in3d header,.zooming footer,.in3d footer,.zooming .arrow,.in3d .arrow{opacity:0;pointer-events:none}
+#tip{position:absolute;bottom:78px;transform:translate(-50%,8px);width:172px;padding:7px;background:var(--paper);box-shadow:0 12px 34px rgba(40,32,24,.22);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;font-size:12px;line-height:1.3}#tip.on{opacity:1;transform:translate(-50%,0)}#tip canvas{width:100%;aspect-ratio:16/9;display:block;background:#e6e3de;margin-bottom:6px}#tip span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gate{position:absolute;left:0;right:0;top:var(--below,78%);display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:0 20px}
+#gate p{font-size:14px;color:var(--soft)}#gate form{display:none;align-items:flex-end;gap:18px}#gate.ask form{display:flex}#gate .open{display:none}
+body.ready.closed #gate .open{display:flex;flex-direction:column;align-items:center;gap:6px}.ready:not(.closed) #gate{display:none}.ready #gate form,.ready #gate .lead{display:none}
+#code{width:220px;border-bottom:1px solid var(--ink);text-align:center;letter-spacing:.2em;font-size:19px;padding:6px 0;text-transform:uppercase;user-select:text;-webkit-user-select:text;border-radius:0}#code::placeholder{color:#b1aba2;letter-spacing:.08em;font-size:15px;text-transform:none}
+.go{font-size:16px;padding:8px 2px;border-bottom:1px solid var(--red);transition:color .2s}.go:hover{color:var(--red)}#err{min-height:20px;color:var(--red);font-size:14px}
+#gate.busy form{opacity:.35;pointer-events:none}#gate .wait{display:none}#gate.busy .wait{display:block}#gate.busy .lead{display:none}
+.tight.ready.closed #gate .open{flex-direction:row;align-items:flex-start;gap:34px}#open{font-size:18px}#open small,.th-sm{font-size:13px;color:var(--soft);display:block;margin-top:2px}#resume{font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.nogl:after{content:"This browser cannot show the book. Please open the link in Safari or Chrome.";color:var(--red)}
+#hint{position:absolute;left:50%;bottom:92px;transform:translate(-50%,10px);opacity:0;pointer-events:none;transition:.5s var(--ease);text-align:center;font-size:15px;white-space:nowrap}#hint.on{opacity:1;transform:translate(-50%,0)}#hint small{display:block;font-size:13px;color:var(--soft)}.zooming #hint,.in3d #hint,.closed #hint{opacity:0}
+#panel,#help{position:absolute;inset:0;background:rgba(30,25,20,0);pointer-events:none;transition:background .3s}#panel.on,#help.on{background:rgba(30,25,20,.28);pointer-events:auto}
+#panel .box{position:absolute;right:0;top:0;bottom:0;width:min(470px,100%);background:var(--paper);transform:translateX(102%);visibility:hidden;transition:transform .45s var(--ease),visibility .45s;display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(40,30,20,.16)}#panel.on .box{transform:none;visibility:visible}
+.ph{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 16px) 14px 12px 28px}.ph input{flex:1;min-width:0;font-size:17px;padding:10px 0;border-bottom:1px solid var(--ink);user-select:text;-webkit-user-select:text}.ph input::placeholder{color:#9b958c}.ph button{width:44px;height:44px;display:grid;place-items:center}
+#list{flex:1;overflow:auto;padding:0 28px 40px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+.day{display:flex;gap:14px;align-items:baseline;margin:26px 0 6px}.day b{font-weight:400;font-size:11.5px;letter-spacing:.22em;color:var(--red)}.day span{font:italic 19px Bodoni,serif}
+.sec{position:relative;border-bottom:1px solid #e2ded7}.sh{display:grid;grid-template-columns:30px 1fr auto;gap:0 6px;text-align:left;width:calc(100% - 44px);padding:13px 0;align-items:baseline}.sh .n{font-size:12px;color:var(--soft)}.sh .t{font-size:17px;line-height:1.25}.sh small{display:block;font-size:13px;color:var(--soft);margin-top:3px}.sh .p{font-size:14px}.sh:hover .t{color:var(--red)}.cur .t{color:var(--red)}
+.more{position:absolute;right:-8px;top:6px;width:44px;height:44px;display:grid;place-items:center}.more svg{width:20px;transition:transform .3s}.open>.more svg{transform:rotate(180deg)}.sec .grid{display:none}.sec.open .grid{display:grid}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;padding:6px 0 20px}.grid.find{grid-template-columns:repeat(2,1fr);padding-top:18px}.th{position:relative;text-align:left;font-size:12px;min-width:0}.th canvas{display:block;width:100%;aspect-ratio:16/9;background:#e9e6e1;opacity:.5;transition:opacity .3s;box-shadow:0 0 0 1px rgba(0,0,0,.07)}.th canvas.in{opacity:1}.th span{display:block;margin-top:4px}.th em{display:block;font-style:normal;color:var(--soft);line-height:1.35;overflow-wrap:anywhere}.th mark{background:none;color:var(--red)}.th u{position:absolute;right:5px;top:3px;font-size:10.5px;letter-spacing:.08em;text-decoration:none;color:#fff;text-shadow:0 0 4px #000,0 0 2px #000}.none{padding:30px 0;color:var(--soft)}
+#help .box{position:absolute;left:50%;top:50%;width:min(560px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;transform:translate(-50%,-46%);opacity:0;visibility:hidden;transition:.35s var(--ease);background:var(--paper);padding:36px 40px 34px;box-shadow:0 30px 80px rgba(40,30,20,.25)}#help.on .box{opacity:1;visibility:visible;transform:translate(-50%,-50%)}#help .x{position:absolute;right:10px;top:10px;width:44px;height:44px;display:grid;place-items:center}
+#help h2{font:400 30px/1.1 Bodoni,serif;margin-bottom:18px}#help dl{display:grid;grid-template-columns:auto 1fr;gap:9px 22px}#help dt{font-weight:400}#help dd{margin:0;color:var(--soft)}#help .dev{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}#help .dev b{font-weight:400;letter-spacing:.12em;color:var(--red)}#help .dev p{overflow-wrap:anywhere}#help .c{margin-top:16px;font-size:13px;color:var(--soft)}
+#zoom,#s3{position:absolute;inset:0;pointer-events:none;color:#fff}#zoom:before,#s3:before{content:"";position:absolute;inset:0;background:#0e0d0c;opacity:0;transition:opacity .32s}#zoom.on,#s3.on{pointer-events:auto}#zoom.on:before{opacity:1}#s3.on:before{opacity:1}
+#zoom canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.vb{position:absolute;left:0;right:0;top:0;height:56px;padding:env(safe-area-inset-top) 10px 0 24px;display:flex;align-items:center;justify-content:space-between;opacity:0;transition:opacity .3s;pointer-events:none}.on>.vb{opacity:1}.on>.vb button{pointer-events:auto}.vb .l{font-size:15px;letter-spacing:.04em;text-shadow:0 0 8px #000}.vb .r{display:flex;align-items:center;gap:2px}.vb .r button{min-width:44px;height:44px;display:grid;place-items:center;filter:drop-shadow(0 0 4px rgba(0,0,0,.7))}.vb .r button:hover{color:#ff6a70}.vb .txt{padding:0 14px;letter-spacing:.06em;font-size:14px}[hidden]{display:none!important}
+#zoom .vb{background:#0e0d0c}
+#s3 .gl,#s3 .gl canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none;cursor:grab}#s3 .gl{background:radial-gradient(70% 62% at 50% 46%,#3a3734 0,#1b1917 62%,#0f0e0d 100%);opacity:0;transition:opacity .4s}#s3.on:not(.wait) .gl{opacity:1}#s3 .gl canvas:active{cursor:grabbing}
+#s3 .cap{position:absolute;left:0;right:0;bottom:24px;text-align:center;pointer-events:none;opacity:0;transition:opacity .4s;padding:0 20px}#s3.on .cap{opacity:1}#s3name{font:italic 25px Bodoni,serif}#s3 .cap p{font-size:13px;color:rgba(255,255,255,.66);margin-top:4px}
+#note{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--ink);color:#fff;padding:16px 26px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9;text-align:center}#note.on{opacity:1}
+#paper{display:none}
+.printing body>*{visibility:hidden!important}
+@media print{html,body{position:static;height:auto;background:#fff}body>*{display:none!important}#paper{display:block!important;visibility:visible!important;padding:40mm 20mm;text-align:center;font:300 16pt Jost,sans-serif}}
+@media (max-width:700px){#help .box{padding:30px 22px}#help dl{grid-template-columns:1fr;gap:2px}#help dd{margin-bottom:9px}#hint{bottom:80px;font-size:14px}.grid{grid-template-columns:repeat(2,1fr)}.ph{padding-left:18px}#list{padding:0 18px 40px}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}}
+</style>
+</head>
+<body class="closed">
+<div id="bg"></div>
+<canvas id="book" aria-label="Handbook pages"></canvas>
+<div id="marks"></div>
+<header>
+  <div class="word">WHITE <i>/</i>RED<small>ONLINE HANDBOOK</small></div>
+  <div class="tools">
+    <button id="toc" title="Contents and search" aria-label="Contents and search"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    <button id="mode" title="One page or two pages" aria-label="One page or two pages"><svg viewBox="0 0 24 24"><path d="M12 6.500v12M3.500 6.500h17v12h-17z"/></svg></button>
+    <button id="full" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button id="info" title="How to use" aria-label="How to use"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 11v5.500M12 7.600v.2"/></svg></button>
+  </div>
+</header>
+<button class="arrow" id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="m15 4-7 8 7 8"/></svg></button>
+<button class="arrow" id="next" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="m9 4 7 8-7 8"/></svg></button>
+<footer>
+  <div id="bar" role="slider" aria-label="Page"><div id="fill"></div><div id="knob"></div></div>
+  <div class="where"><button id="num" title="Go to a slide number"><span id="no"></span></button><span id="ch"></span></div>
+</footer>
+<div id="tip"><canvas width="300" height="169"></canvas><span></span></div>
+<div id="hint">Double-tap any picture to enlarge it<small>แตะสองครั้งที่รูปเพื่อขยายดู</small></div>
+<section id="gate">
+  <p class="wait">Opening the handbook…</p>
+  <p class="lead">For WHITE <i style="margin:0 .1em">/</i> RED participants</p>
+  <form id="form" autocomplete="off"><input id="code" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="11" placeholder="Access code" aria-label="Access code"><button class="go">Open</button></form>
+  <p id="err" role="alert"></p>
+  <div class="open"><button id="open">Tap the cover to open<small>แตะที่ปกเพื่อเปิดหนังสือ</small></button><button id="resume" hidden></button></div>
+</section>
+<aside id="panel"><div class="box"><div class="ph"><input id="q" type="search" placeholder="Search, or type a slide number" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Search, or type a slide number"><button id="pclose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div id="list"></div></div></aside>
+<div id="help"><div class="box"><button class="x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <h2>How to use</h2>
+  <dl><dt>Turn a page</dt><dd>Swipe, drag a page, or use the arrow keys<br>ปัดหรือลากหน้ากระดาษ</dd><dt>Enlarge a picture</dt><dd>Double-tap or double-click it, then pinch or scroll<br>แตะสองครั้งที่รูป แล้วใช้สองนิ้วซูม</dd><dt>See it in 3D</dt><dd>Double-tap a picture marked 3D, then drag to rotate<br>แตะสองครั้งที่รูปที่มีป้าย 3D แล้วลากเพื่อหมุน</dd><dt>Find a slide</dt><dd>Type the small number printed under each picture in your handbook<br>พิมพ์เลขเล็กใต้รูปในเล่มจริง</dd></dl>
+  <div class="dev"><p>On your laptop, open <b style="color:inherit;letter-spacing:0">hattsvision-max.github.io/white-red-handbook</b><br>Access code <b id="mycode"></b></p></div>
+  <p class="c">© Dr. Hattapol Kumchai. For WHITE / RED participants only. Please do not copy, print or share.</p></div></div>
+<div id="zoom"><canvas></canvas><div class="vb"><div class="l" id="zno"></div><div class="r"><button class="txt" id="to3d" hidden>3D</button><button id="zout" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="zin" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button id="zx" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div></div></div>
+<div id="s3"><div class="gl"></div><div class="vb"><div class="l" id="s3no"></div><div class="r"><button class="txt" id="toPic">Photo</button><button id="sx" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div></div><div class="cap"><div id="s3name"></div><p id="s3note"></p></div></div>
+<div id="note" role="status"></div>
+<div id="paper">This handbook is for reading on screen only.<br>WHITE / RED · © Dr. Hattapol Kumchai</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
